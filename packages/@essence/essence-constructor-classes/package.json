@@ -33,7 +33,7 @@
         "mobx-react": "^10.0.2",
         "moment": "2.31.0",
         "monaco-editor": "^0.56.0",
-        "qs": "^6.11.2",
+        "qs": "^6.16.1",
         "rc-calendar": "^9.15.11",
         "rc-time-picker": "^3.7.3",
         "react": "^18.3.1",

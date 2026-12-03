@@ -1,3 +1,4 @@
+/* eslint-disable no-warning-comments */
 import {useTheme} from "@mui/material/styles";
 import {useEffect, useMemo} from "react";
 import {createClassMap, resolveStyles, sheetToCss} from "./jssToCss";
@@ -53,6 +54,8 @@ export function makeStyles<Theme = any, Props extends object = any, ClassKey ext
             upsertStyleTag(styleId, sheetToCss(sheet, classes));
         }, [sheet, classes]);
 
+        /* 
+        TODO: Remove this effect when the component is unmounted
         useEffect(() => {
             return () => {
                 const el = document.getElementById(styleId) as HTMLStyleElement | null;
@@ -61,7 +64,7 @@ export function makeStyles<Theme = any, Props extends object = any, ClassKey ext
                     el.remove();
                 }
             };
-        }, []);
+        }, []);*/
 
         return classes;
     };

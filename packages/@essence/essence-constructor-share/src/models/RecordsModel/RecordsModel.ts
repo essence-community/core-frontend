@@ -47,6 +47,7 @@ interface ILoadRecordsProps {
     status?: RecordsStateStatusType;
     formData?: FormData;
     isUserReload?: boolean;
+    childReload?: boolean;
 }
 
 const logger = loggerRoot.extend("RecordsModel");
@@ -81,7 +82,7 @@ export class RecordsModel implements IRecordsModel {
     @observableRef accessor pageNumber = 0;
 
     @computed get recordsCount(): number {
-        return this.records.length ? this.records[0][VAR_RECORD_JN_TOTAL_CNT] || this.records.length : 0;
+        return this.records.length ? this.records[0][VAR_RECORD_JN_TOTAL_CNT] as number || this.records.length : 0;
     }
 
     @observableRef accessor order: IRecordsOrder[];
@@ -126,7 +127,7 @@ export class RecordsModel implements IRecordsModel {
     accessor selectedRecords: ObservableMap<ICkId, IRecord>;
 
     @computed get recordsTree(): Record<string, IRecord[]> {
-        return this.records.reduce((acc: Record<string, IRecord[]>, record: IRecord) => {
+        return this.records.reduce<Record<string, IRecord[]>>((acc, record) => {
             const parentId = record[this.recordParentId] as ICkId;
 
             if (acc[parentId] === undefined) {
@@ -216,8 +217,11 @@ export class RecordsModel implements IRecordsModel {
     };
 
     @action
-    loadRecordsAction = ({selectedRecordId, status = "load", isUserReload}: ILoadRecordsProps = {}) => {
+    loadRecordsAction = ({selectedRecordId, status = "load", isUserReload, childReload}: ILoadRecordsProps = {}) => {
         this.loadCounter += 1;
+        if (childReload) {
+            this.pageNumber = 0;
+        }
         if (!this.bc[VAR_RECORD_QUERY_ID]) {
             logger(i18next.t("static:0d43efb6fc3546bbba80c8ac24ab3031"), this.bc);
 
@@ -355,7 +359,9 @@ export class RecordsModel implements IRecordsModel {
 
             this.pageStore.stores.forEach((store: IStoreBaseModel) => {
                 if (store.bc && store.bc[VAR_RECORD_MASTER_ID] === this.bc[VAR_RECORD_PAGE_OBJECT_ID]) {
-                    const promise = store.reloadStoreAction();
+                    const promise = store.reloadStoreAction({
+                        childReload: true,
+                    });
 
                     if (promise) {
                         promises.push(promise);

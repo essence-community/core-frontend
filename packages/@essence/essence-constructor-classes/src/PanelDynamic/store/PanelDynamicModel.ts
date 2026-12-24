@@ -11,7 +11,7 @@ const getSearchValues = (values: IRecord, bc: IBuilderConfig, pageStore: IPageMo
 });
 
 export class PanelDynamicModel extends StoreBaseModel {
-    public recordsStore: RecordsModel;
+    declare public recordsStore: RecordsModel;
 
     constructor(props: IStoreBaseModelProps) {
         super(props);
@@ -33,10 +33,10 @@ export class PanelDynamicModel extends StoreBaseModel {
     };
 
     @action
-    reloadStoreAction = async () => {
+    reloadStoreAction = async (conf) => {
         await this.recordsStore.clearRecordsAction();
 
-        return this.recordsStore.loadRecordsAction();
+        return this.recordsStore.loadRecordsAction({childReload: conf.childReload});
     };
 
     @action

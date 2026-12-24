@@ -1,4 +1,4 @@
- 
+
 import {StoreBaseModel, RecordsModel, snackbarStore} from "@essence-community/constructor-share/models";
 import {
     IRecordsModel,
@@ -19,7 +19,7 @@ import {IEventHandles, IModuleFederationModelProps} from "./ModuleFederationMode
 const logger = loggerRoot.extend("ModuleFederationModel");
 
 export class ModuleFederationModel extends StoreBaseModel {
-    recordsStore: IRecordsModel;
+    declare recordsStore: IRecordsModel;
 
     @computed get selectedRecord() {
         return this.recordsStore.selectedRecord;
@@ -240,7 +240,7 @@ export class ModuleFederationModel extends StoreBaseModel {
     };
 
     @action
-    reloadStoreAction = () => this.recordsStore.loadRecordsAction();
+    reloadStoreAction = (conf) => this.recordsStore.loadRecordsAction({childReload: conf.childReload});
     @action
     clearStoreAction = () => this.recordsStore.clearChildsStoresAction();
 

@@ -1,9 +1,9 @@
 import {StoreBaseModel, RecordsModel} from "@essence-community/constructor-share/models";
 import {IRecordsModel, IStoreBaseModelProps} from "@essence-community/constructor-share/types";
-import {computed} from "mobx";
+import {action, computed} from "mobx";
 
 export class FormNestedModel extends StoreBaseModel {
-    recordsStore: IRecordsModel;
+    declare recordsStore: IRecordsModel;
 
     @computed get selectedRecord() {
         return this.recordsStore.selectedRecord;
@@ -18,7 +18,9 @@ export class FormNestedModel extends StoreBaseModel {
         });
     }
 
-    reloadStoreAction = () => this.recordsStore.loadRecordsAction();
+    @action
+    reloadStoreAction = (conf) => this.recordsStore.loadRecordsAction({childReload: conf.childReload});
 
+    @action
     clearStoreAction = () => this.recordsStore.clearChildsStoresAction();
 }

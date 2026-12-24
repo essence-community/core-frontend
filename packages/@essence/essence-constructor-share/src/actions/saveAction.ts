@@ -79,7 +79,9 @@ const findReloadAction = (recordsStore: IRecordsModel, bc: IBuilderConfig, actio
         const masterStore = recordsStore.pageStore.stores.get(masterId);
 
         if (masterStore && masterStore.reloadStoreAction) {
-            return () => masterStore.reloadStoreAction(true);
+            return () => masterStore.reloadStoreAction({
+                checkParent: true,
+            });
         }
     }
 

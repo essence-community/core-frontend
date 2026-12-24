@@ -20,7 +20,7 @@ export interface IFilePanelModelProps extends IStoreBaseModelProps {
 export class FilePanelModel extends StoreBaseModel {
     private childwindow: IBuilderConfig;
 
-    public recordsStore: RecordsModel;
+    declare public recordsStore: RecordsModel;
 
     public btnsConfig: Record<string, IBuilderConfig>;
 
@@ -64,7 +64,7 @@ export class FilePanelModel extends StoreBaseModel {
         });
 
     @action
-    reloadStoreAction = () => this.recordsStore.loadRecordsAction();
+    reloadStoreAction = (conf) => this.recordsStore.loadRecordsAction({childReload: conf.childReload});
 
     @action
     saveAction = async (values: IRecord, mode: IBuilderMode, actionBc: IBuilderConfig, config: IHandlerOptions) => {
@@ -93,7 +93,7 @@ export class FilePanelModel extends StoreBaseModel {
             return Promise.resolve(true);
         },
         onRefresh: async () => {
-            await this.reloadStoreAction();
+            await this.reloadStoreAction({});
 
             return Promise.resolve(true);
         },

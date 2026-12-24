@@ -14,7 +14,7 @@ import {
     IHandlerOptions,
 } from "@essence-community/constructor-share/types";
 import {deepFind} from "@essence-community/constructor-share/utils";
-import {computed} from "mobx";
+import {action, computed} from "mobx";
 
 export interface IChildren {
     bc: IBuilderConfig;
@@ -22,7 +22,7 @@ export interface IChildren {
 }
 
 export class DynamicButtonModel extends StoreBaseModel {
-    recordsStore: IRecordsModel;
+    declare recordsStore: IRecordsModel;
     @computed get selectedRecord() {
         return this.recordsStore.selectedRecord;
     }
@@ -83,10 +83,13 @@ export class DynamicButtonModel extends StoreBaseModel {
         });
     }
 
-    reloadStoreAction = () => this.recordsStore.loadRecordsAction();
+    @action
+    reloadStoreAction = (conf) => this.recordsStore.loadRecordsAction({childReload: conf.childReload});
 
+    @action
     clearStoreAction = () => this.recordsStore.clearChildsStoresAction();
 
+    @action
     defaultHandlerBtnAction = async (_mode: IBuilderMode, _bc: IBuilderConfig, options: IHandlerOptions = {}) => {
         if (options.popoverCtx) {
             if (options.popoverCtx.open) {

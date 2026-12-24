@@ -1,4 +1,4 @@
- 
+
 import {action, computed, observable} from "mobx";
 import {VALUE_SELF_ALWAYSFIRST, VAR_RECORD_PAGE_OBJECT_ID} from "@essence-community/constructor-share/constants";
 import {
@@ -12,7 +12,7 @@ import {createWindowProps, isEmpty} from "@essence-community/constructor-share/u
 import {getWindowBc} from "@essence-community/constructor-share/utils/window/getWindowBc";
 
 export class FormPanelModel extends StoreBaseModel {
-    public recordsStore: RecordsModel;
+    declare public recordsStore: RecordsModel;
 
     @computed
     public get selectedRecord() {
@@ -114,8 +114,8 @@ export class FormPanelModel extends StoreBaseModel {
     updateBtnAction = this.defaultHandlerBtnAction;
 
     @action
-    public reloadStoreAction = async () => {
-        await this.recordsStore.loadRecordsAction();
+    public reloadStoreAction = async (conf) => {
+        await this.recordsStore.loadRecordsAction({childReload: conf.childReload});
         await this.recordsStore.setFirstRecord();
 
         return undefined;

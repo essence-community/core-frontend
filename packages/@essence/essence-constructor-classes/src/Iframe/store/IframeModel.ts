@@ -5,7 +5,7 @@ import {IRecordsModel, IStoreBaseModelProps, IStoreBaseModel} from "@essence-com
 import {parse} from "@essence-community/constructor-share/utils/parser";
 
 export class IframeModel extends StoreBaseModel implements IStoreBaseModel {
-    recordsStore: IRecordsModel;
+    declare recordsStore: IRecordsModel;
 
     @computed get typeiframe(): "HTML" | "URL" | string {
         const typeiframe = this.bc.typeiframe && parse(this.bc.typeiframe).runer(this.pageStore.globalValues);
@@ -50,10 +50,10 @@ export class IframeModel extends StoreBaseModel implements IStoreBaseModel {
     }
 
     @action
-    reloadStoreAction = () => {
+    reloadStoreAction = (conf) => {
         this.recordsStore.selectedRecords.clear();
 
-        return this.recordsStore.loadRecordsAction();
+        return this.recordsStore.loadRecordsAction({childReload: conf.childReload});
     };
 
     @action

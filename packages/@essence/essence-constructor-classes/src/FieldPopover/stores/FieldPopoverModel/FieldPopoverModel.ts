@@ -65,7 +65,7 @@ const clearChildStores = ({pageStore, bc}: {pageStore: IPageModel; bc: IBuilderC
 };
 
 export class FieldPopoverModel extends StoreBaseModel implements IFieldPopoverModel {
-    recordsStore: IRecordsModel;
+    declare recordsStore: IRecordsModel;
 
     childBc: IBuilderConfig;
 
@@ -259,6 +259,7 @@ export class FieldPopoverModel extends StoreBaseModel implements IFieldPopoverMo
         this.recordsStore.clearRecordsAction();
     };
 
+    @action
     handleChangeRecord = (record: IRecord, userChange = false, isSilentClear = false): void => {
         let column = "";
         const patchValues: IRecord = {};
@@ -306,13 +307,14 @@ export class FieldPopoverModel extends StoreBaseModel implements IFieldPopoverMo
     };
 
     @action
-    reloadStoreAction = async (): Promise<IRecord | undefined> => {
+    reloadStoreAction = async (conf): Promise<IRecord | undefined> => {
         loggerInfo(i18next.t("static:58715205c88c4d60aac6bfe2c3bfa516"));
 
         if (!this.recordsStore.isLoading) {
             const selectedRecordId = this.recordsStore.selectedRecordValues[this.recordsStore.recordId];
 
             const res = await this.recordsStore.loadRecordsAction({
+                childReload: conf.childReload,
                 selectedRecordId:
                     selectedRecordId === null || typeof selectedRecordId === "object"
                         ? undefined

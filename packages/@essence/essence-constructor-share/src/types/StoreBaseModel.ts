@@ -1,4 +1,4 @@
- 
+
 import {IObservableArray} from "mobx";
 import {IForm} from "../Form";
 import {IPopoverContext, IWindowContext} from "../context";
@@ -62,7 +62,10 @@ export interface IStoreBaseModel {
     editing?: boolean;
     clearAction?: () => void;
     afterSelected?: () => void;
-    reloadStoreAction: (checkParent?: boolean) => Promise<IRecord | undefined>;
+    reloadStoreAction: (config: {
+        checkParent?: boolean;
+        childReload?: boolean;
+    }) => Promise<IRecord | undefined>;
     clearStoreAction: () => void;
     handleNextStepAction?: () => void;
     invokeHandler(name: string, args: [IBuilderMode, IBuilderConfig, IHandlerOptions]): Promise<boolean>;

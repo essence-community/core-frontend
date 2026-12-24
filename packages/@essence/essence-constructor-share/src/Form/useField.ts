@@ -90,7 +90,9 @@ export const useField = ({
                             };
                         }
                     } else {
-                        store.reloadStoreAction();
+                        store.reloadStoreAction({
+                            childReload: true,
+                        });
                     }
                 }
             });

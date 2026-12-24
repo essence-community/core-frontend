@@ -59,6 +59,7 @@ export interface ILoadRecordsProps {
     selectedRecordId?: ICkId;
     status?: RecordsStateStatusType;
     isUserReload?: boolean;
+    childReload?: boolean;
 }
 
 export interface ISaveActionOptions {

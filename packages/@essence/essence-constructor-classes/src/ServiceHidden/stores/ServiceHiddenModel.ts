@@ -9,7 +9,7 @@ import {
 import {computed, action} from "mobx";
 
 export class ServiceHiddenModel extends StoreBaseModel {
-    recordsStore: IRecordsModel;
+    declare recordsStore: IRecordsModel;
 
     @computed get selectedRecord() {
         return this.recordsStore.selectedRecord;
@@ -24,8 +24,10 @@ export class ServiceHiddenModel extends StoreBaseModel {
         });
     }
 
-    reloadStoreAction = () => this.recordsStore.loadRecordsAction();
+    @action
+    reloadStoreAction = (conf) => this.recordsStore.loadRecordsAction({childReload: conf.childReload});
 
+    @action
     clearStoreAction = () => this.recordsStore.clearChildsStoresAction();
 
     @action

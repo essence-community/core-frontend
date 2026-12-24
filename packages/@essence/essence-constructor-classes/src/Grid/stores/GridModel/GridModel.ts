@@ -69,7 +69,7 @@ export class GridModel extends StoreBaseModel implements IStoreBaseModel {
 
     valueFields: [string, string][];
 
-    recordsStore: IRecordsModel;
+    declare recordsStore: IRecordsModel;
 
     initialHeight: number | undefined;
 
@@ -285,13 +285,13 @@ export class GridModel extends StoreBaseModel implements IStoreBaseModel {
     };
 
     @action
-    reloadStoreAction = (checkParent: boolean) => {
-        if (checkParent && this.bc[VAR_RECORD_MASTER_ID] && this.bc.reloadmaster) {
+    reloadStoreAction = (conf) => {
+        if (conf.checkParent && this.bc[VAR_RECORD_MASTER_ID] && this.bc.reloadmaster) {
             const masterId = this.bc[VAR_RECORD_MASTER_ID];
             const masterStore = masterId === undefined ? undefined : this.pageStore.stores.get(masterId);
 
             if (masterStore && masterStore.reloadStoreAction) {
-                return masterStore.reloadStoreAction(checkParent);
+                return masterStore.reloadStoreAction(conf);
             }
         }
 
@@ -301,7 +301,7 @@ export class GridModel extends StoreBaseModel implements IStoreBaseModel {
             return Promise.resolve(undefined);
         }
 
-        return this.recordsStore.loadRecordsAction();
+        return this.recordsStore.loadRecordsAction({childReload: conf.childReload});
     };
 
     @action
@@ -483,7 +483,7 @@ export class GridModel extends StoreBaseModel implements IStoreBaseModel {
 
     winReloadStores = () => {
         if (this.bc.winreloadstores) {
-            this.reloadStoreAction(false);
+            this.reloadStoreAction({checkParent: true});
         }
 
         return Promise.resolve(true);

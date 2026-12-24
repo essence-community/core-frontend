@@ -1,4 +1,4 @@
- 
+
 import {computed, action, observable, when, ObservableMap} from "mobx";
 import {
     removeFromLocalStore,
@@ -270,7 +270,6 @@ export class ApplicationModel implements IApplicationModel {
     };
 
     @action
-     
     redirectToAction = async (redirectPageId: string, params: Record<string, any>) => {
         const pageConfig = this.routesStore?.recordsStore.records.find(
             (route: IRecord) => route[VAR_RECORD_ID] === redirectPageId || route[VAR_RECORD_URL] === redirectPageId,
@@ -297,17 +296,17 @@ export class ApplicationModel implements IApplicationModel {
         if (Array.isArray(children)) {
             let firstValidApplication = url
                 ? children.find((rec: IBuilderConfig) => {
-                      if (rec[VAR_RECORD_URL] !== url) {
-                          return false;
-                      }
-                      if (isEmpty(rec.activerules)) {
-                          return true;
-                      }
+                    if (rec[VAR_RECORD_URL] !== url) {
+                        return false;
+                    }
+                    if (isEmpty(rec.activerules)) {
+                        return true;
+                    }
 
-                      return parseMemoize(rec.activerules).runer({
-                          get: this.handleGetValue,
-                      });
-                  })
+                    return parseMemoize(rec.activerules).runer({
+                        get: this.handleGetValue,
+                    });
+                })
                 : null;
 
             if (!firstValidApplication) {
@@ -409,13 +408,13 @@ export class ApplicationModel implements IApplicationModel {
         await Promise.all<Promise<any> | false>([
             this.recordsStore.recordsState.status === "init" && this.loadApplictionConfigs(),
             settingsStore.settings.module_available === "true" &&
-                !modulesStore.isLoaded &&
-                modulesStore.loadModules(
-                    settingsStore.settings[VAR_SETTING_MODULE_URL],
-                    this.bc[VAR_RECORD_CK_VIEW] || "system",
-                ),
+            !modulesStore.isLoaded &&
+            modulesStore.loadModules(
+                settingsStore.settings[VAR_SETTING_MODULE_URL],
+                this.bc[VAR_RECORD_CK_VIEW] || "system",
+            ),
             snackbarStore.recordsStore.recordsState.status === "init" &&
-                snackbarStore.recordsStore.loadRecordsAction({}),
+            snackbarStore.recordsStore.loadRecordsAction({}),
         ]);
 
         if (this.bc && this.bc[VAR_RECORD_PAGE_OBJECT_ID] !== "none") {
@@ -451,7 +450,7 @@ export class ApplicationModel implements IApplicationModel {
     @action
     blockApplicationAction = (type: string, text: string | ((trans: TFunction) => string) = "") => {
         if (this.isBlock && type === "unblock") {
-             
+
             // @ts-ignore
             window.location.reload(true);
         }
@@ -586,15 +585,15 @@ export class ApplicationModel implements IApplicationModel {
             const store = findedPage.stores.get(ckPageObject);
 
             if (store && store.reloadStoreAction) {
-                store.reloadStoreAction();
+                store.reloadStoreAction({childReload: true});
             }
         }
     };
 
     reloadStoreAction = () => Promise.resolve({});
 
-     
-    clearStoreAction = () => {};
+
+    clearStoreAction = () => { };
 
     @action
     reloadApplication = async (appName: string, routerPageId?: string, filter?: string) => {

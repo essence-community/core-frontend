@@ -10,7 +10,7 @@ import {ISuggestion, IFieldComboModelProps} from "./FieldComboModel.types";
 
 export const CLEAR_VALUE = undefined;
 export class FieldComboModel extends StoreBaseModel {
-    recordsStore: IRecordsModel;
+    declare recordsStore: IRecordsModel;
 
     displayfield: string;
 
@@ -118,11 +118,13 @@ export class FieldComboModel extends StoreBaseModel {
 
     }
 
-    reloadStoreAction = async (): Promise<IRecord | undefined> => {
+    @action
+    reloadStoreAction = async (conf): Promise<IRecord | undefined> => {
         if (!this.recordsStore.isLoading) {
             const selectedRecordId = this.recordsStore.selectedRecordValues[this.recordsStore.recordId];
 
             const res = await this.recordsStore.loadRecordsAction({
+                childReload: conf.childReload,
                 selectedRecordId:
                     selectedRecordId === null || typeof selectedRecordId === "object"
                         ? undefined
@@ -155,6 +157,7 @@ export class FieldComboModel extends StoreBaseModel {
         return Promise.resolve(undefined);
     };
 
+    @action
     clearStoreAction = () => this.recordsStore.clearChildsStoresAction();
 
     patchForm = (field: IField, record: IRecord) => {

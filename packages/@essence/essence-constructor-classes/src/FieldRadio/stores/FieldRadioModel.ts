@@ -20,7 +20,7 @@ interface IFieldRadioModelProps extends IStoreBaseModelProps {
 }
 
 export class FieldRadioModel extends StoreBaseModel implements IStoreBaseModel {
-    recordsStore: IRecordsModel;
+    declare recordsStore: IRecordsModel;
 
     valuefield: string;
 
@@ -84,9 +84,11 @@ export class FieldRadioModel extends StoreBaseModel implements IStoreBaseModel {
     };
 
     @action
-    reloadStoreAction = async () => {
+    reloadStoreAction = async (conf) => {
         if (!this.recordsStore.isLoading) {
-            await this.recordsStore.loadRecordsAction();
+            await this.recordsStore.loadRecordsAction({
+                childReload: conf.childReload,
+            });
         }
 
         return undefined;

@@ -3,7 +3,7 @@ import {IStoreBaseModelProps, IRecordsModel} from "@essence-community/constructo
 import {action, computed} from "mobx";
 
 export class DocumentationModel extends StoreBaseModel {
-    public recordsStore: IRecordsModel;
+    declare public recordsStore: IRecordsModel;
 
     constructor(props: IStoreBaseModelProps) {
         super(props);
@@ -19,7 +19,7 @@ export class DocumentationModel extends StoreBaseModel {
         return this.recordsStore.selectedRecord;
     }
     @action
-    public reloadStoreAction = () => this.recordsStore.loadRecordsAction();
+    public reloadStoreAction = (conf) => this.recordsStore.loadRecordsAction({childReload: conf.childReload});
     @action
     public clearStoreAction = () => this.recordsStore.clearChildsStoresAction();
 }

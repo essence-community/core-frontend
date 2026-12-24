@@ -1,4 +1,4 @@
-import {observable} from "mobx";
+import {action, observable} from "mobx";
 import {
     IBuilderConfig,
     IPageModel,
@@ -63,12 +63,17 @@ export class StoreBaseModel implements IStoreBaseModel {
         this.recordId = bc.idproperty || VAR_RECORD_ID;
     }
 
-    public reloadStoreAction = (reloadStoreAction?: boolean): Promise<undefined | IRecord> => {
-        logger(i18next.t("static:83490c56debb4a399f05518608e3bace", {name: this.constructor.name, reloadStoreAction}));
+    @action
+    public reloadStoreAction = (conf: {
+        checkParent?: boolean;
+        childReload?: boolean;
+    }): Promise<undefined | IRecord> => {
+        logger(i18next.t("static:83490c56debb4a399f05518608e3bace", {checkParent: conf.checkParent, name: this.constructor.name}));
 
         return Promise.resolve(undefined);
     };
 
+    @action
     public clearStoreAction = (): void => {
         logger(i18next.t("static:5c3108d6508a4141bdca1e52881e196d", {name: this.constructor.name}));
     };

@@ -66,7 +66,7 @@ const clearChildStores = ({pageStore, bc}: {pageStore: IPageModel; bc: IBuilderC
 };
 
 export class FieldTableModel extends StoreBaseModel implements IFieldTableModel {
-    recordsStore: IRecordsModel;
+    declare recordsStore: IRecordsModel;
 
     gridBc: IBuilderConfig;
 
@@ -361,7 +361,7 @@ export class FieldTableModel extends StoreBaseModel implements IFieldTableModel 
     };
 
     @action
-    reloadStoreAction = async () => {
+    reloadStoreAction = async (conf) => {
         loggerInfo(i18next.t("static:58715205c88c4d60aac6bfe2c3bfa516"));
 
         if (!this.recordsStore.isLoading) {
@@ -370,6 +370,7 @@ export class FieldTableModel extends StoreBaseModel implements IFieldTableModel 
                 : this.recordsStore.selectedRecordValues[this.recordsStore.recordId];
 
             const res = await this.recordsStore.loadRecordsAction({
+                childReload: conf.childReload,
                 selectedRecordId:
                     selectedRecordId === null || typeof selectedRecordId === "object"
                         ? undefined

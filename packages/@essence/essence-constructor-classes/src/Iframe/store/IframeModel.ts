@@ -5,7 +5,7 @@ import {IRecordsModel, IStoreBaseModelProps, IStoreBaseModel} from "@essence-com
 import {parse} from "@essence-community/constructor-share/utils/parser";
 
 export class IframeModel extends StoreBaseModel implements IStoreBaseModel {
-    declare recordsStore: IRecordsModel;
+    recordsStore: IRecordsModel;
 
     @computed get typeiframe(): "HTML" | "URL" | string {
         const typeiframe = this.bc.typeiframe && parse(this.bc.typeiframe).runer(this.pageStore.globalValues);

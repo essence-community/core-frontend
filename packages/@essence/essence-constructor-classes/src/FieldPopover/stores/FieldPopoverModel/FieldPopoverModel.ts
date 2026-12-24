@@ -65,7 +65,7 @@ const clearChildStores = ({pageStore, bc}: {pageStore: IPageModel; bc: IBuilderC
 };
 
 export class FieldPopoverModel extends StoreBaseModel implements IFieldPopoverModel {
-    declare recordsStore: IRecordsModel;
+    recordsStore: IRecordsModel;
 
     childBc: IBuilderConfig;
 

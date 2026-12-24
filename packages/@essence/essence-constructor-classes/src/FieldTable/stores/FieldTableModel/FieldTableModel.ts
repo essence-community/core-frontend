@@ -66,7 +66,7 @@ const clearChildStores = ({pageStore, bc}: {pageStore: IPageModel; bc: IBuilderC
 };
 
 export class FieldTableModel extends StoreBaseModel implements IFieldTableModel {
-    declare recordsStore: IRecordsModel;
+    recordsStore: IRecordsModel;
 
     gridBc: IBuilderConfig;
 

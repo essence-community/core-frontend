@@ -19,7 +19,7 @@ import {IEventHandles, IModuleFederationModelProps} from "./ModuleFederationMode
 const logger = loggerRoot.extend("ModuleFederationModel");
 
 export class ModuleFederationModel extends StoreBaseModel {
-    declare recordsStore: IRecordsModel;
+    recordsStore: IRecordsModel;
 
     @computed get selectedRecord() {
         return this.recordsStore.selectedRecord;

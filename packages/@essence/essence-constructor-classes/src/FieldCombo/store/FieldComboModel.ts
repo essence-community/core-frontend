@@ -10,7 +10,7 @@ import {ISuggestion, IFieldComboModelProps} from "./FieldComboModel.types";
 
 export const CLEAR_VALUE = undefined;
 export class FieldComboModel extends StoreBaseModel {
-    declare recordsStore: IRecordsModel;
+    recordsStore: IRecordsModel;
 
     displayfield: string;
 

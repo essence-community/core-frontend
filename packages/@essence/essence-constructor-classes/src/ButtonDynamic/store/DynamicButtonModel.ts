@@ -22,7 +22,7 @@ export interface IChildren {
 }
 
 export class DynamicButtonModel extends StoreBaseModel {
-    declare recordsStore: IRecordsModel;
+    recordsStore: IRecordsModel;
     @computed get selectedRecord() {
         return this.recordsStore.selectedRecord;
     }

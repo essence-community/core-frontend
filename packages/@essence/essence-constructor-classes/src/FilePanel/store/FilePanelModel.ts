@@ -20,7 +20,7 @@ export interface IFilePanelModelProps extends IStoreBaseModelProps {
 export class FilePanelModel extends StoreBaseModel {
     private childwindow: IBuilderConfig;
 
-    declare public recordsStore: RecordsModel;
+    public recordsStore: RecordsModel;
 
     public btnsConfig: Record<string, IBuilderConfig>;
 

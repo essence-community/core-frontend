@@ -3,7 +3,7 @@ import {IStoreBaseModelProps, IRecordsModel} from "@essence-community/constructo
 import {action, computed} from "mobx";
 
 export class DocumentationModel extends StoreBaseModel {
-    declare public recordsStore: IRecordsModel;
+    public recordsStore: IRecordsModel;
 
     constructor(props: IStoreBaseModelProps) {
         super(props);

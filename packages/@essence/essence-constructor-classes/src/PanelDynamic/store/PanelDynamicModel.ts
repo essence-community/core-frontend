@@ -11,7 +11,7 @@ const getSearchValues = (values: IRecord, bc: IBuilderConfig, pageStore: IPageMo
 });
 
 export class PanelDynamicModel extends StoreBaseModel {
-    declare public recordsStore: RecordsModel;
+    public recordsStore: RecordsModel;
 
     constructor(props: IStoreBaseModelProps) {
         super(props);

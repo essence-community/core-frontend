@@ -20,7 +20,7 @@ interface IFieldRadioModelProps extends IStoreBaseModelProps {
 }
 
 export class FieldRadioModel extends StoreBaseModel implements IStoreBaseModel {
-    declare recordsStore: IRecordsModel;
+    recordsStore: IRecordsModel;
 
     valuefield: string;
 

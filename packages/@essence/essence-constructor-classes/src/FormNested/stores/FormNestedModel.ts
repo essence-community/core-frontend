@@ -3,7 +3,7 @@ import {IRecordsModel, IStoreBaseModelProps} from "@essence-community/constructo
 import {action, computed} from "mobx";
 
 export class FormNestedModel extends StoreBaseModel {
-    declare recordsStore: IRecordsModel;
+    recordsStore: IRecordsModel;
 
     @computed get selectedRecord() {
         return this.recordsStore.selectedRecord;

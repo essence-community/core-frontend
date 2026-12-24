@@ -69,7 +69,7 @@ export class GridModel extends StoreBaseModel implements IStoreBaseModel {
 
     valueFields: [string, string][];
 
-    declare recordsStore: IRecordsModel;
+    recordsStore: IRecordsModel;
 
     initialHeight: number | undefined;
 

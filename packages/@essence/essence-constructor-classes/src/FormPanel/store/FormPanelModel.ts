@@ -12,7 +12,7 @@ import {createWindowProps, isEmpty} from "@essence-community/constructor-share/u
 import {getWindowBc} from "@essence-community/constructor-share/utils/window/getWindowBc";
 
 export class FormPanelModel extends StoreBaseModel {
-    declare public recordsStore: RecordsModel;
+    public recordsStore: RecordsModel;
 
     @computed
     public get selectedRecord() {

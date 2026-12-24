@@ -93,7 +93,7 @@
         ]
     },
     "resolutions": {
-        "axios": "^1.20.0",
+        "axios": "^1.22.0",
         "async": "3.2.6",
         "es5-ext": "0.10.64",
         "underscore": "1.13.8",
